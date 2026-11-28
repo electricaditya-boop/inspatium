@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>inspatium.in</title>
+<meta name="description" content="inspatium.in by Sarthak Saini is under development">
+<meta name="theme-color" content="#0f1318">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0f1318;
+    --text: #f2f4f7;
+    --muted: #9aa5b1;
+    --steel: #cfd6de;
+    --amber: #f2b134;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { min-height: 100%; }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 32px 16px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(28px, 6vh, 56px);
+    text-align: center;
+  }
+
+  .gears {
+    width: min(82vw, 440px, 68vh);
+    height: auto;
+    overflow: visible;
+  }
+
+  .gear {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  /* 16-tooth gear and 10-tooth gear: same tooth rate, opposite directions. */
+  .gear-a { fill: var(--steel); animation-name: turn-cw;  animation-duration: 12s; }
+  .gear-b { fill: var(--amber); animation-name: turn-ccw; animation-duration: 7.5s; }
+
+  @keyframes turn-cw  { to { transform: rotate(360deg); } }
+  @keyframes turn-ccw { to { transform: rotate(-360deg); } }
+
+  h1 {
+    font-size: clamp(2.25rem, 9vw, 4.25rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  .by {
+    margin-top: 12px;
+    font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+    color: var(--muted);
+  }
+
+  .status {
+    margin-top: 20px;
+    font-size: clamp(0.85rem, 2.6vw, 1rem);
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gear { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <main>
+    <svg class="gears" viewBox="-94 -94 288 188" role="img" aria-label="Two gears turning together">
+      <g transform="translate(0 0)">
+        <path class="gear gear-a" fill-rule="evenodd" d="M71.33 -9.77L86.88 -4.55L86.88 4.55L71.33 9.77A72 72 0 0 1 69.64 18.27L69.64 18.27L82.01 29.05L78.53 37.45L62.17 36.32A72 72 0 0 1 57.35 43.53L57.35 43.53L64.65 58.22L58.22 64.65L43.53 57.35A72 72 0 0 1 36.32 62.17L36.32 62.17L37.45 78.53L29.05 82.01L18.27 69.64A72 72 0 0 1 9.77 71.33L9.77 71.33L4.55 86.88L-4.55 86.88L-9.77 71.33A72 72 0 0 1 -18.27 69.64L-18.27 69.64L-29.05 82.01L-37.45 78.53L-36.32 62.17A72 72 0 0 1 -43.53 57.35L-43.53 57.35L-58.22 64.65L-64.65 58.22L-57.35 43.53A72 72 0 0 1 -62.17 36.32L-62.17 36.32L-78.53 37.45L-82.01 29.05L-69.64 18.27A72 72 0 0 1 -71.33 9.77L-71.33 9.77L-86.88 4.55L-86.88 -4.55L-71.33 -9.77A72 72 0 0 1 -69.64 -18.27L-69.64 -18.27L-82.01 -29.05L-78.53 -37.45L-62.17 -36.32A72 72 0 0 1 -57.35 -43.53L-57.35 -43.53L-64.65 -58.22L-58.22 -64.65L-43.53 -57.35A72 72 0 0 1 -36.32 -62.17L-36.32 -62.17L-37.45 -78.53L-29.05 -82.01L-18.27 -69.64A72 72 0 0 1 -9.77 -71.33L-9.77 -71.33L-4.55 -86.88L4.55 -86.88L9.77 -71.33A72 72 0 0 1 18.27 -69.64L18.27 -69.64L29.05 -82.01L37.45 -78.53L36.32 -62.17A72 72 0 0 1 43.53 -57.35L43.53 -57.35L58.22 -64.65L64.65 -58.22L57.35 -43.53A72 72 0 0 1 62.17 -36.32L62.17 -36.32L78.53 -37.45L82.01 -29.05L69.64 -18.27A72 72 0 0 1 71.33 -9.77ZM35 0a11 11 0 1 0 22 0a11 11 0 1 0 -22 0ZM3.21 43.75a11 11 0 1 0 22 0a11 11 0 1 0 -22 0ZM-48.21 27.04a11 11 0 1 0 22 0a11 11 0 1 0 -22 0ZM-48.21 -27.04a11 11 0 1 0 22 0a11 11 0 1 0 -22 0ZM3.21 -43.75a11 11 0 1 0 22 0a11 11 0 1 0 -22 0ZM-14 0a14 14 0 1 0 28 0a14 14 0 1 0 -28 0Z"/>
+      </g>
+      <g transform="translate(130 0)">
+        <path class="gear gear-b" fill-rule="evenodd" d="M41.86 3.39L55.44 13.24L52.63 21.88L35.86 21.86A42 42 0 0 1 31.87 27.35L31.87 27.35L37.07 43.3L29.72 48.64L16.16 38.77A42 42 0 0 1 9.71 40.86L9.71 40.86L4.55 56.82L-4.55 56.82L-9.71 40.86A42 42 0 0 1 -16.16 38.77L-16.16 38.77L-29.72 48.64L-37.07 43.3L-31.87 27.35A42 42 0 0 1 -35.86 21.86L-35.86 21.86L-52.63 21.88L-55.44 13.24L-41.86 3.39A42 42 0 0 1 -41.86 -3.39L-41.86 -3.39L-55.44 -13.24L-52.63 -21.88L-35.86 -21.86A42 42 0 0 1 -31.87 -27.35L-31.87 -27.35L-37.07 -43.3L-29.72 -48.64L-16.16 -38.77A42 42 0 0 1 -9.71 -40.86L-9.71 -40.86L-4.55 -56.82L4.55 -56.82L9.71 -40.86A42 42 0 0 1 16.16 -38.77L16.16 -38.77L29.72 -48.64L37.07 -43.3L31.87 -27.35A42 42 0 0 1 35.86 -21.86L35.86 -21.86L52.63 -21.88L55.44 -13.24L41.86 -3.39A42 42 0 0 1 41.86 3.39ZM11.59 19.09a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0ZM-26.59 19.09a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0ZM-26.59 -19.09a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0ZM11.59 -19.09a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0ZM-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z"/>
+      </g>
+    </svg>
+
+    <div>
+      <h1>inspatium.in</h1>
+      <p class="by">by Sarthak Saini</p>
+      <p class="status">is under development</p>
+    </div>
+  </main>
+</body>
+</html>
