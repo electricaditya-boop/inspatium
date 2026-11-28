@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>inspatium.in</title>
 <meta name="description" content="inspatium.in by Sarthak Saini is under development">
-<meta name="theme-color" content="#0f1318">
+<meta name="theme-color" content="#f8f5f0">
 <style>
   :root {
-    color-scheme: dark;
-    --bg: #0f1318;
-    --text: #f2f4f7;
-    --muted: #9aa5b1;
-    --steel: #cfd6de;
-    --amber: #f2b134;
+    color-scheme: light;
+    --bg: #f8f5f0;          /* paper colour sampled from the wordmark */
+    --text: #393938;
+    --muted: #6b6862;
+    --charcoal: #393938;    /* wordmark letters */
+    --bronze: #b28f72;      /* wordmark "A" */
+    --bronze-text: #7f6040; /* darker bronze so small text stays readable */
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -53,21 +54,20 @@
   }
 
   /* 16-tooth gear and 10-tooth gear: same tooth rate, opposite directions. */
-  .gear-a { fill: var(--steel); animation-name: turn-cw;  animation-duration: 12s; }
-  .gear-b { fill: var(--amber); animation-name: turn-ccw; animation-duration: 7.5s; }
+  .gear-a { fill: var(--charcoal); animation-name: turn-cw;  animation-duration: 12s; }
+  .gear-b { fill: var(--bronze);   animation-name: turn-ccw; animation-duration: 7.5s; }
 
   @keyframes turn-cw  { to { transform: rotate(360deg); } }
   @keyframes turn-ccw { to { transform: rotate(-360deg); } }
 
-  h1 {
-    font-size: clamp(2.25rem, 9vw, 4.25rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
+  .wordmark {
+    display: block;
+    width: min(82vw, 400px);
+    height: auto;
   }
 
   .by {
-    margin-top: 12px;
+    margin-top: 24px;
     font-size: clamp(1.1rem, 3.5vw, 1.5rem);
     color: var(--muted);
   }
@@ -78,7 +78,7 @@
     font-weight: 600;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--amber);
+    color: var(--bronze-text);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -98,7 +98,7 @@
     </svg>
 
     <div>
-      <h1>inspatium.in</h1>
+      <h1><img class="wordmark" src="wordmark.png" width="659" height="71" alt="inspatium.in"></h1>
       <p class="by">by Sarthak Saini</p>
       <p class="status">is under development</p>
     </div>
